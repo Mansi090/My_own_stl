@@ -1,66 +1,46 @@
-# 🚀 Custom STL Containers – by Mansi
+# Custom STL containers in C++
 
-Welcome to my deep dive into the internals of the C++ Standard Template Library! This project is a custom-built version of commonly used STL containers — developed entirely from scratch using core C++ concepts, OOP, and Red-Black Tree logic.
+`vector`, `map`, `set` and `stack` rebuilt from scratch in C++, to understand how the standard library works inside. `map` and `set` sit on a hand-written Red-Black Tree.
 
----
+[Project page](https://mansi090.github.io/My_own_stl/)
 
-## 📦 What's Inside
+## What's inside
 
-This repository contains manual implementations of:
+| File | What it does |
+|---|---|
+| [`vector.hpp`](./vector.hpp) | Dynamic array that manages its own memory through an allocator |
+| [`RB_Tree.hpp`](./RB_Tree.hpp) | Self-balancing Red-Black Tree: insert, delete and rotations |
+| [`map.hpp`](./map.hpp) | Sorted key-value container built on the tree |
+| [`set.hpp`](./set.hpp) | Sorted unique values built on the tree |
+| [`stack.hpp`](./stack.hpp) | Stack adapter that uses the custom `vector` by default |
+| [`RB_iterator.hpp`](./RB_iterator.hpp), [`random_access_iterator.hpp`](./random_access_iterator.hpp), [`reverse_iterator.hpp`](./reverse_iterator.hpp) | Iterators for the tree and the vector |
+| [`pair.hpp`](./pair.hpp), [`enable_if.hpp`](./enable_if.hpp), [`is_integral.hpp`](./is_integral.hpp), [`iterator_traits.hpp`](./iterator_traits.hpp) | The helper types and traits the containers need |
 
-- **🧮 `vector.h`** – Dynamic array with manual memory management and iterator support  
-- **🌳 `map.h`** – Key-value associative container built on a fully functional Red-Black Tree  
-- **🧱 `rbtree.h`** – Low-level Red-Black Tree with insert, delete, rotate, and balance operations  
-- **📚 `set.h`** – Unique element container implemented via Red-Black Tree  
-- **📦 `stack.h`** – Stack container built using a singly linked list structure  
-- **👫 `pair.h`** – Lightweight template struct for pairing two values (mimics `std::pair`)  
+Everything lives in the `ft` namespace, so it can be used next to `std`.
 
----
+## Use it
 
-## ✨ Highlights & Innovations
-
-- 🔧 **No STL Used** – Built from scratch using only core C++  
-- 🧠 **Manual Memory Management** – Especially in `vector`  
-- 🌈 **Templates for Reusability** – Generic programming enabled across all containers  
-- 🏗️ **Real OOP** – Constructors, destructors, operator overloading, and inheritance used in practice  
-- 🎯 **Red-Black Tree Logic** – Includes self-balancing insertions and deletions  
-- 📘 **Commented Code** – Clean and readable with inline explanations for every logic block  
-- 🎓 **Learning-Focused** – Designed not just to replicate STL but to _teach_ it  
-
----
-
-## 💡 Why This Project?
-
-While STL is powerful, it often hides the complexities from learners. This project peels back the layers and helps you understand:
-
-- How memory is allocated and resized
-- Why rebalancing is necessary in tree structures
-- How iterators and containers interact
-- The role of constructors and destructors in memory safety
-
----
-
-## 📂 Explore the Files
-
-| File | Description |
-|------|-------------|
-| [`vector.h`](./vector.h) | Custom dynamic array class with resizing and raw pointer logic |
-| [`map.h`](./map.h) | Key-value container built with `rbtree` as backend |
-| [`rbtree.h`](./rbtree.h) | Balanced tree implementation with left/right rotations |
-| [`set.h`](./set.h) | Container for unique elements using Red-Black Tree |
-| [`stack.h`](./stack.h) | Stack implemented using linked list |
-| [`pair.h`](./pair.h) | Custom templated pair structure |
-
----
-
-## 🔽 Quick Start
-
-To use the custom STL in your own C++ project:
+The library is header-only:
 
 ```cpp
-#include "vector.h"
-#include "map.h"
-#include "rbtree.h"
-#include "set.h"
-#include "stack.h"
-#include "pair.h"
+#include <iostream>
+#include "map.hpp"
+
+int main() {
+    ft::map<int, char> letters;
+    letters.insert(ft::make_pair(2, 'b'));
+    letters.insert(ft::make_pair(1, 'a'));
+
+    for (ft::map<int, char>::iterator it = letters.begin(); it != letters.end(); ++it)
+        std::cout << it->first << " => " << it->second << "\n";
+}
+```
+
+## Run the demo
+
+```bash
+c++ -std=c++11 *.cpp -o ft_containers
+./ft_containers
+```
+
+It runs the same operations on `ft::vector`, `ft::map` and `ft::set` and on their `std` versions, then prints both results and timings side by side. You compare the output by eye: the "OK" lines are printed every time and are not automatic checks. The timings cover very small inputs, so they are not a real benchmark. `stack` is not covered by the demo.
